@@ -89,7 +89,11 @@ gh api --paginate repos/$R/issues/<PR>/comments \
 - Run the affected test files plus lint (e.g. RSpec + RuboCop for Rails,
   Jest + ESLint for React); if migrations changed, confirm `schema.rb` is
   updated.
-- Commit, push, then reply to each thread (`POST
+- Commit the fixes locally, then merge the latest base branch (e.g.
+  `git fetch origin master && git merge origin/master`; use the remote and
+  `baseRefName` from step 4), resolve conflicts, re-run the affected
+  suites + lint, and commit any resulting changes.
+- Push, then reply to each thread (`POST
   repos/$R/pulls/<PR>/comments/<id>/replies`) summarizing the fix and test.
 
 ## 4. Keep CI checks green
@@ -128,4 +132,8 @@ gh pr checks <PR> --repo $R
   items (or only repeats of already-addressed ones) AND no earlier finding
   is still outstanding. Report the final
   review state with commit SHAs as evidence.
+- Cap: at most 5 Copilot reviews per babysit run (count Copilot reviews
+  submitted since you started, including auto re-reviews). After the 5th,
+  stop requesting, address its findings, push, and report any remaining
+  open items to the user instead of looping.
 - Never merge unless explicitly asked.
