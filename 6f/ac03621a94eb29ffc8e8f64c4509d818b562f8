@@ -1,0 +1,14 @@
+feature-pr-screenshots/SKILL.md
+  h_6bbd00fe0a456a 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6fac03621a94eb29ffc8e8f64c4509d818b562f8",
+  "prompts": {},
+  "humans": {
+    "h_6bbd00fe0a456a": {
+      "author": "Paul Shippy <pshippy@gmail.com>"
+    }
+  }
+}
