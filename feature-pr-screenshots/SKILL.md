@@ -16,5 +16,4 @@ gh pr create --title "<title>" --body "<what + how to verify>"
 gh pr edit <PR> --attach '<before.png>#Before' --attach '<after.png>#After'
 ```
 
-4. Babysit per `review-babysit/SKILL.md`. Re-attach shots if the UI
-   changes. Never merge unless asked.
+4. Load the `review-babysit` skill via the skill tool and follow it — do not stop after attaching. Done only when checks are green and zero cubic threads remain unresolved. Re-attach shots if the UI changes. Never merge unless asked.
