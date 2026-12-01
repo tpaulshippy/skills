@@ -1,0 +1,14 @@
+review-babysit/SKILL.md
+  h_6bbd00fe0a456a 329-345,352-355
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b9fd896cdf18f8b671e0e8b295e4d1fe8455f7b",
+  "prompts": {},
+  "humans": {
+    "h_6bbd00fe0a456a": {
+      "author": "Paul Shippy <pshippy@gmail.com>"
+    }
+  }
+}
