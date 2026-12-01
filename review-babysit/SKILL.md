@@ -326,14 +326,33 @@ discounted automatically.
   run". Posting any `@cubic-dev-ai` comment during this window is what
   produces the `A review is already in progress` or `There are no new changes
   to review` replies — never do it.
+- **Check addressed footers before even considering a trigger.** Cubic
+  auto-edits its inline comments to append `✅ Addressed in [<SHA>]`
+  (`reviews.resolve_threads_when_addressed`, default on) without a new
+  review or check-run — verified on `tpaulshippy/keep-cooking#66`, where
+  all 55 comments gained the footer within ~2 min of the fix push while
+  no cubic check existed on HEAD. Before any manual trigger, run:
+  ```bash
+  HEAD=$(gh pr view <PR> --json headRefOid -q .headRefOid | cut -c1-7)
+  gh api repos/{owner}/{repo}/pulls/<PR>/comments --paginate \
+    --jq --arg h "$HEAD" '[.[] | select(.user.login | test("^cubic"))
+      | {path, addressed: (.body | test("✅ Addressed in.*"+$h))}]'
+  ```
+  plus the unresolved-thread GraphQL query in section 2. If every cubic
+  thread is resolved and carries the HEAD footer, the fix is confirmed —
+  do NOT post `incremental review` to "confirm" it (that re-scans dozens
+  of files for metered lines). Run unmetered `cubic review` CLI (section 4)
+  for new-code safety instead, and stop.
 - **Manual trigger is a last resort, once per PR at most, not once per
   cycle.** Post `incremental review` only when ALL of these hold: (a) no
   cubic check run exists on HEAD after the wait, (b) no cubic check on HEAD
   is `queued`/`in_progress` (an in-flight run fails the test — wait for it),
   (c) you verified automatic review was actually skipped — PR is a draft, reviews disabled,
   branch/label/title/line ignore matched (section 1), or
-  `reviews.incremental_commits` is off — and (d) you pushed new commits since
-  cubic's last completed review. A completed check on HEAD — clean or not —
+  `reviews.incremental_commits` is off — (d) you pushed new commits since
+  cubic's last completed review, AND (e) the footer check above still shows
+  unresolved cubic threads or HEAD contains substantive logic cubic has not
+  scanned. A completed check on HEAD — clean or not —
   means review ran: never trigger on top of it.
 - Reserve a full `@cubic-dev-ai review this PR` for when the incremental
   baseline was lost (force-push with renames or binary changes, no completed
